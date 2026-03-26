@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Notes</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #fff;
+            width: 92%;
+            max-width: 700px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        /* ---------- FILE UPLOAD ---------- */
+        .upload-box {
+            border: 2px dashed #4CAF50;
+            border-radius: 14px;
+            padding: 35px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .upload-box i {
+            font-size: 40px;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .upload-box p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .upload-box input[type="file"] {
+            margin-top: 15px;
+        }
+
+        /* ---------- TEXT NOTES ---------- */
+        .text-notes {
+            margin-top: 10px;
+        }
+
+        .text-notes label {
+            font-weight: bold;
+            color: #333;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .text-notes textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 14px;
+            font-size: 15px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            resize: vertical;
+            outline: none;
+        }
+
+        .text-notes textarea:focus {
+            border-color: #4CAF50;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        .btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            background: #4CAF50;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #43a047;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📤 Upload Your Study Notes</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <!-- FILE UPLOAD -->
+        <div class="upload-box">
+            <i class="fa fa-cloud-upload-alt"></i>
+            <p><strong>Upload Files</strong></p>
+            <p>(PDF, TXT, JPG, PNG)</p>
+
+            <input type="file" name="file">
+        </div>
+
+        <!-- TEXT NOTES -->
+        <div class="text-notes">
+            <label for="text_notes">✍️ Or Write Your Notes Here</label>
+            <textarea name="text_notes"
+                      id="text_notes"
+                      placeholder="Type your study notes here...  
+These notes will be saved and visible in My Notes."></textarea>
+        </div>
+
+        <button class="btn" type="submit">Save Notes</button>
+    </form>
+
+    <a class="back-link" href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html>

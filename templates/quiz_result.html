@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2, h3 { text-align: center; }
+        .correct { color: green; font-weight: bold; }
+        .wrong { color: red; font-weight: bold; }
+        hr { margin: 20px 0; }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📊 Quiz Result</h2>
+    <h3>Your Score: {{ score }} / {{ total }}</h3>
+    <hr>
+    {% for r in results %}
+        <p><b>{{ loop.index }}. {{ r.question }}</b></p>
+        <p>Your Answer: {{ r.your_answer }}</p>
+        <p>Correct Answer: {{ r.correct_answer }}</p>
+        {% if r.correct %}
+            <p class="correct">✔ Correct</p>
+        {% else %}
+            <p class="wrong">✘ Wrong</p>
+        {% endif %}
+        <hr>
+    {% endfor %}
+    <a href="{{ url_for('study') }}">⬅ Back to Study Session</a>
+</div>
+
+</body>
+</html>

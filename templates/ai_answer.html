@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Answer</title>
+    < style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 30px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🤖 AI Study Assistant</h2>
+
+    <p><strong>Your question:</strong></p>
+    <p>{{ question }}</p>
+
+    <p><strong>AI Answer:</strong></p>
+    <p>{{ answer }}</p>
+
+    <a href="{{ url_for('study') }}">⬅ Back to Study Session</a>
+</div>
+
+</body>
+</html>

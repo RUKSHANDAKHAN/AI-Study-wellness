@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-card {
+            background: #fff;
+            width: 95%;
+            max-width: 520px;
+            padding: 40px 45px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h2 { margin-bottom: 8px; color: #333; }
+        p { color: #666; margin-bottom: 25px; font-size: 14px; }
+        .input-group { position: relative; margin-bottom: 18px; }
+        .input-group i {
+            position: absolute; left: 14px; top: 50%;
+            transform: translateY(-50%);
+            color: #2a5298;
+        }
+        .input-group input {
+            width: 100%; padding: 13px 44px; border-radius: 10px;
+            border: 1px solid #ccc; font-size: 15px;
+        }
+        .input-group input:focus { outline: none; border-color: #2a5298; }
+        .toggle-password {
+            position: absolute; right: 14px; top: 50%;
+            transform: translateY(-50%); cursor: pointer; color: #777;
+        }
+        .rules { text-align: left; font-size: 13px; color: #555; margin-bottom: 15px; }
+        .error { background: #fdecea; color: #d32f2f; padding: 10px; border-radius: 8px; font-size: 14px; margin-bottom: 15px; }
+        button {
+            width: 100%; padding: 13px; font-size: 16px; border: none;
+            border-radius: 10px; background-color: #4CAF50; color: white;
+            cursor: pointer; transition: 0.3s;
+        }
+        button:hover { background-color: #388E3C; }
+        .back-link { display: block; margin-top: 20px; text-decoration: none; color: #555; font-size: 14px; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="login-card">
+    <h2>🎓 Student Login</h2>
+    <p>Login to access your study dashboard</p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <!-- Username -->
+        <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input type="text" name="username" placeholder="Enter your name" required>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+            <i class="fa fa-lock"></i>
+            <input type="password" name="password" id="password" placeholder="Enter password" required maxlength="10">
+            <i class="fa fa-eye toggle-password" onclick="togglePassword()"></i>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p style="margin-top: 15px; font-size: 14px;">
+        New user? <a href="{{ url_for('signup') }}">Sign Up here</a>
+    </p>
+
+    <a class="back-link" href="{{ url_for('home') }}">⬅ Back to Home</a>
+</div>
+
+<script>
+function togglePassword() {
+    const pwd = document.getElementById("password");
+    pwd.type = pwd.type === "password" ? "text" : "password";
+}
+</script>
+</body>
+</html>

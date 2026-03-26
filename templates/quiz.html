@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assessment Session</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        .question {
+            margin-bottom: 25px;
+        }
+        .options label {
+            display: block;
+            margin: 6px 0;
+            cursor: pointer;
+        }
+        button {
+            padding: 10px 18px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #218838;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+        }
+        hr {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📘 Assessment Session</h2>
+
+    <form method="POST">
+        {% for q in quiz %}
+            {% set q_index = loop.index0 %}
+
+            <div class="question">
+                <p><strong>Q{{ loop.index }}.</strong> {{ q.question }}</p>
+
+                <div class="options">
+                    {% for option in q.options %}
+                        <label>
+                            <!-- Radio button ensures only one selection per question -->
+                            <input type="radio"
+                                   name="q{{ q_index }}"
+                                   value="{{ option }}"
+                                   required>
+                            {{ option }}
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+            <hr>
+        {% endfor %}
+
+        <button type="submit">Submit Quiz</button>
+    </form>
+
+    <a href="{{ url_for('study') }}">⬅ Back to Study Session</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ filename }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+            margin: 0;
+            padding: 30px;
+            transition: background 0.3s;
+        }
+
+        body.dark {
+            background: linear-gradient(135deg, #121212, #1e1e2f);
+            color: #eee;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: linear-gradient(180deg, #ffffff, #f1f5ff);
+            padding: 35px 40px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark .container {
+            background: #1f1f2e;
+            color: #eee;
+        }
+
+        /* ===== Focus / Maximize Mode ===== */
+
+/* Focus mode = maximize only */
+body.focus-mode .container {
+    max-width: 95vw;
+    height: 92vh;
+    margin: 10px auto;
+    padding: 40px 50px;
+}
+
+body.focus-mode .note-box {
+    min-height: 75vh;
+    font-size: 18px;
+}
+
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .color-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            cursor: pointer;
+        }
+
+        .active {
+            border: 3px solid #000;
+        }
+
+        .yellow { background: #fff59d; }
+        .green  { background: #c8e6c9; }
+        .pink   { background: #f8bbd0; }
+        .blue   { background: #bbdefb; }
+
+        button.action {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .save-btn { background: #4CAF50; color: white; }
+        .delete-btn { background: #e53935; color: white; }
+        .edit-btn { background: #ff9800; color: white; }
+        .dark-btn { background: #3f51b5; color: white; }
+
+        /* Note area */
+        .note-box {
+            border: 1px solid #cfd8ff;
+            padding: 20px;
+            border-radius: 14px;
+            min-height: 320px;
+            line-height: 1.7;
+            background: #fdfdff;
+        }
+
+        body.dark .note-box {
+            background: #2b2b3d;
+            border-color: #555;
+        }
+
+        mark {
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .readonly {
+            outline: none;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📝 {{ filename }}</h2>
+
+    <p style="text-align:center; color:#777;">
+        🔒 View mode by default → ✏️ Enable edit when needed
+    </p>
+    <p style="text-align:center; color:#777;">
+        Choose colour then select text to highlight
+    </p>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <div class="color-btn yellow active" onclick="setColor('#fff59d', this)"></div>
+        <div class="color-btn green" onclick="setColor('#c8e6c9', this)"></div>
+        <div class="color-btn pink" onclick="setColor('#f8bbd0', this)"></div>
+        <div class="color-btn blue" onclick="setColor('#bbdefb', this)"></div>
+
+        <button class="action edit-btn" onclick="toggleEdit()">✏️ Edit</button>
+        <button class="action dark-btn" onclick="toggleDark()">🌙 Night</button>
+        <button class="action save-btn" onclick="saveHighlights()">💾 Save</button>
+        <button class="action delete-btn" onclick="deleteHighlights()">🗑️ Delete</button>
+        <button class="action focus-btn" onclick="toggleFocus()">🔍 Focus</button>
+    </div>
+
+    <div id="noteContent" class="note-box readonly" contenteditable="false">
+        {{ content | safe }}
+    </div>
+
+    <a class="back" href="{{ url_for('my_notes') }}">⬅ Back to My Notes</a>
+</div>
+
+<script>
+    let currentColor = '#fff59d';
+    let isEdit = false;
+
+    function setColor(color, element) {
+        currentColor = color;
+        document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    function toggleEdit() {
+        isEdit = !isEdit;
+        const box = document.getElementById("noteContent");
+        box.contentEditable = isEdit;
+        box.classList.toggle("readonly");
+        alert(isEdit ? "Edit mode enabled ✏️" : "View mode locked 🔒");
+    }
+
+    function toggleDark() {
+        document.body.classList.toggle("dark");
+    }
+
+    // Highlight (works only in view mode)
+    document.getElementById('noteContent').addEventListener('mouseup', () => {
+        if (isEdit) return;
+
+        const selection = window.getSelection();
+        if (!selection.rangeCount) return;
+
+        const range = selection.getRangeAt(0);
+        if (range.collapsed) return;
+
+        const mark = document.createElement('mark');
+        mark.style.backgroundColor = currentColor;
+        range.surroundContents(mark);
+
+        selection.removeAllRanges();
+    });
+
+    function saveHighlight() {
+        fetch("{{ url_for('save_highlight', filename=filename) }}", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                content: document.getElementById("noteContent").innerHTML
+            })
+        })
+        .then(res => res.json())
+        .then(data => alert(data.message));
+    }
+
+    function deleteHighlights() {
+        if (!confirm("Delete all highlights?")) return;
+
+        fetch("{{ url_for('delete_highlights', filename=filename) }}", {
+            method: "POST"
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message);
+            location.reload();
+        });
+    }
+    
+    function toggleFocus() {
+        document.body.classList.toggle("focus-mode");
+    }
+
+</script>
+
+</body>
+</html>

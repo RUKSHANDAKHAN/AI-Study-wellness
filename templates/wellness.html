@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wellness Actions</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+h2 {
+    text-align: center;
+    color: #f51717;
+    margin-bottom: 10px;
+}
+
+.section {
+    margin-top: 35px;
+}
+
+/* ---------------- BREATHING ANIMATION ---------------- */
+.breathing-box {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.circle {
+    width: 120px;
+    height: 120px;
+    background: #81c784;
+    border-radius: 50%;
+    animation: breathe 6s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+#breathText {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+@keyframes breathe {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+/* ---------------- AFFIRMATION ---------------- */
+.affirmation {
+    background: #f1f8e9;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 18px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* ---------------- STRESS BAR ---------------- */
+.stress-bar {
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 22px;
+    margin-top: 10px;
+}
+
+.stress-level {
+    height: 100%;
+    width: {{ stress_level }}%;
+    background: linear-gradient(90deg, #ffeb3b, #ff9800);
+    transition: width 0.5s;
+}
+
+/* ---------------- QUICK ACTIONS ---------------- */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+li {
+    background: #e3f2fd;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 5px;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 14px;
+}
+
+button {
+    margin-top: 5px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.back {
+    display: block;
+    margin-top: 40px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    color: #1565c0;
+}
+
+/* ---------------- REFLECTION HISTORY ---------------- */
+.reflection-history {
+    margin-top: 20px;
+}
+
+.reflection-history h4 {
+    margin-bottom: 10px;
+}
+
+.reflection-history ul {
+    list-style-type: decimal;
+    padding-left: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>🧘 Wellness Actions for You</h2>
+    <p style="text-align:center;">Take a few minutes for your mental health 🌱</p>
+
+    <!-- BREATHING -->
+    <div class="section">
+        <h3>🫁 Guided Breathing</h3>
+        <p>Inhale as the circle grows, exhale as it shrinks.</p>
+        <div class="breathing-box">
+            <div class="circle">Breathe</div>
+            <div id="breathText">Inhale</div>
+        </div>
+    </div>
+
+    <!-- AFFIRMATION -->
+    <div class="section">
+        <h3>🧠 Daily Affirmation</h3>
+        <div class="affirmation" id="affirmationText">{{ affirmation }}</div>
+    </div>
+
+    <!-- STRESS -->
+    <div class="section">
+        <h3>📊 Stress Level (Estimated)</h3>
+        <div class="stress-bar">
+            <div class="stress-level"></div>
+        </div>
+        <p style="font-size:14px;">This improves as you practice wellness regularly.</p>
+    </div>
+
+    <!-- QUICK ACTIVITY -->
+    <div class="section">
+        <h3>⚡ Daily Wellness Activity</h3>
+        <ul>
+            <li>{{ daily_activity }}</li>
+        </ul>
+    </div>
+
+    <!-- REFLECTION INPUT -->
+    <div class="section">
+        <h3>📝 Write One Thing You Did Well Today</h3>
+        <form method="POST">
+            <textarea name="wellness_note" rows="3" placeholder="Write here...">{{ reflection_text }}</textarea>
+            <button type="submit">Save</button>
+        </form>
+    </div>
+
+    <!-- REFLECTION HISTORY -->
+    {% if reflection_history %}
+    <div class="section reflection-history">
+        <h4>📖 Reflection History</h4>
+        <ul>
+            {% for note in reflection_history %}
+                <li>{{ note }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back">⬅ Back to Dashboard</a>
+
+</div>
+
+<script>
+    // ---------------- BREATHING PHASES ----------------
+    const circle = document.querySelector(".circle");
+    const breathText = document.getElementById("breathText");
+    const phases = ["Inhale", "Hold", "Exhale"];
+    const colors = ["#4CAF50", "#FFEB3B", "#2196F3"];
+    let phase = 0;
+
+    setInterval(() => {
+        breathText.innerText = phases[phase];
+        circle.style.background = colors[phase];
+        phase = (phase + 1) % 3;
+    }, 2000);
+</script>
+
+</body>
+</html>

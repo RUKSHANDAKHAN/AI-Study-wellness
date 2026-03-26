@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mood Result</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 45px;
+            border-radius: 14px;
+            box-shadow: 0 0 22px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+        h2, h3 {
+            margin-bottom: 15px;
+        }
+        .mood-card {
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .happy { background-color: #d4edda; }
+        .normal { background-color: #cce5ff; }
+        .stressed { background-color: #fff3cd; }
+        .sad { background-color: #f8d7da; }
+
+        .emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        ul {
+            margin: 12px 0 0 20px;
+            text-align: left;
+        }
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .actions a {
+            display: inline-block;
+            margin: 10px;
+            padding: 14px 25px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .actions a:hover {
+            background-color: #45a049;
+        }
+        .tip {
+            font-style: italic;
+            margin-top: 10px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Hello {{ name }} 🌟</h2>
+    <h3>Your mood today: {{ mood }}</h3>
+
+    {% if mood == "Happy" %}
+        <div class="mood-card happy">
+            <div class="emoji">😊</div>
+            <ul>
+                <li>Challenge yourself with a focused study session (40–50 min) 🚀</li>
+                <li>Review 2–3 key concepts or solve practice questions 📝</li>
+                <li>Teach a concept to yourself or a friend 👩‍🏫</li>
+            </ul>
+            <p class="tip">Keep this momentum going! Reward yourself after finishing tasks 🎉</p>
+        </div>
+    {% elif mood == "Normal" %}
+        <div class="mood-card normal">
+            <div class="emoji">😐</div>
+            <ul>
+                <li>Do a focused 25–30 min study session ⏱️</li>
+                <li>Revise 2–3 important topics 📚</li>
+                <li>Take short breaks in between to stay fresh ☕</li>
+            </ul>
+            <p class="tip">Consistency matters. Small daily progress beats occasional cramming 💪</p>
+        </div>
+    {% elif mood == "Stressed" %}
+        <div class="mood-card stressed">
+            <div class="emoji">😟</div>
+            <ul>
+                <li>Take a 5–10 min break for breathing or meditation 🧘</li>
+                <li>Do light revision or flashcards 📖</li>
+                <li>Try a short 15–20 min study session to regain focus ⏳</li>
+            </ul>
+            <p class="tip">Focus on small wins. Stress will reduce when you take control of tasks 💡</p>
+        </div>
+    {% elif mood == "Sad" %}
+        <div class="mood-card sad">
+            <div class="emoji">😞</div>
+            <ul>
+                <li>Take rest or a short walk 🌿</li>
+                <li>Reflect on your achievements in a journal ✍️</li>
+                <li>Study lightly (10–15 min) if you feel like, but prioritize self-care ❤️</li>
+            </ul>
+            <p class="tip">It’s okay to pause. Recharge your mind before intense study sessions 🌟</p>
+        </div>
+    {% endif %}
+
+    <div class="actions">
+        <a href="{{ url_for('study') }}">📘 Start Study Session</a>
+        <a href="{{ url_for('quiz') }}">📝 Take Quiz</a>
+        <a href="{{ url_for('upload_notes') }}">📤 Upload Notes</a>
+        <a href="{{ url_for('dashboard') }}">🏠 Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

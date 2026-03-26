@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Quiz Notes</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: #fff;
+            width: 400px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        h2 { color: #333; margin-bottom: 10px; }
+        p { color: #555; margin-bottom: 25px; font-size: 14px; }
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        select:focus { border-color: #4caf50; }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { background: #43a047; }
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+        }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>📘 Start Quiz</h2>
+    <p>Select a PDF note to generate your quiz</p>
+
+    <form method="POST">
+        <select name="selected_file" required>
+            <option value="" disabled selected>Choose a PDF file</option>
+            {% for f in files %}
+                <option value="{{ f }}">{{ f }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">🚀 Start Quiz</button>
+    </form>
+
+    <a href="{{ url_for('study') }}" class="back-link">⬅ Back to Study Session</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindLearn AI - Study Smart, Live Better</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    * { 
+        box-sizing: border-box; 
+        margin: 0; 
+        padding: 0; 
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 50%, #00d4ff 100%);
+        overflow: hidden;
+        position: relative;
+        color: #f0f0f0;
+    }
+
+    .bg-shapes {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.15;
+        mix-blend-mode: screen;
+    }
+
+    .shape1 { 
+        width: 300px; 
+        height: 300px; 
+        background: #ff6a00; 
+        top: -50px; 
+        left: -100px;
+        animation: float 8s ease-in-out infinite;
+    }
+
+    .shape2 { 
+        width: 200px; 
+        height: 200px; 
+        background: #ffd700; 
+        top: 60%; 
+        right: -80px;
+        animation: float 10s ease-in-out infinite reverse;
+    }
+
+    .shape3 { 
+        width: 250px; 
+        height: 250px; 
+        background: #00ffcc; 
+        bottom: -50px; 
+        left: 30%;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .shape4 {
+        width: 150px;
+        height: 150px;
+        background: #ff416c;
+        top: 40%;
+        right: 10%;
+        animation: float 9s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+        50% { transform: translateY(-30px) translateX(15px) rotate(180deg); }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    .container {
+        text-align: center;
+        z-index: 10;
+        max-width: 800px;
+        width: 90%;
+        padding: 60px 50px;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        animation: slideUp 0.8s ease-out forwards;
+    }
+
+    .icon-wrapper {
+        font-size: 80px;
+        margin-bottom: 20px;
+        animation: pulse 2s ease-in-out infinite;
+        background: linear-gradient(135deg, #ff416c, #ffd700);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    h1 {
+        font-size: 56px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, #ffffff, #e8e8ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -1px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 12px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    .description {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.75);
+        margin-bottom: 50px;
+        line-height: 1.8;
+        max-width: 550px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 20px;
+        margin-bottom: 50px;
+    }
+
+    .feature-item {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .feature-item:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.25);
+        transform: translateY(-8px);
+    }
+
+    .feature-icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+        display: inline-block;
+    }
+
+    .feature-text {
+        font-size: 13px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .button-group {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 40px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        color: white;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        position: relative;
+        overflow: hidden;
+        min-width: 160px;
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        transition: left 0.4s ease;
+    }
+
+    .btn:hover::before {
+        left: 100%;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #ff416c, #ff6a8a);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(255, 65, 108, 0.4);
+    }
+
+    .btn-secondary {
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(0, 114, 255, 0.4);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn i {
+        margin-right: 10px;
+        font-size: 18px;
+    }
+
+    .trust-text {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 35px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .trust-text strong {
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 40px 30px;
+            width: 95%;
+        }
+
+        h1 {
+            font-size: 42px;
+        }
+
+        .description {
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .icon-wrapper {
+            font-size: 60px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            font-size: 15px;
+        }
+
+        .features {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 32px;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+        <div class="shape shape4"></div>
+    </div>
+
+    <div class="container">
+        <div class="icon-wrapper">
+            <i class="fas fa-brain"></i>
+        </div>
+
+        <h1>MindLearn</h1>
+        <p class="subtitle">Study Smart • Track Progress • Stay Balanced</p>
+        
+        <p class="description">
+            An AI-powered study companion that understands your learning style. 
+            Get personalized study suggestions, track your mental wellness, and 
+            organize your notes all in one intelligent platform.
+        </p>
+
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="feature-text">Smart Analytics</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-face-smile"></i></div>
+                <div class="feature-text">Mood Tracking</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                <div class="feature-text">AI Suggestions</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-notes-medical"></i></div>
+                <div class="feature-text">Note Organizer</div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <a href="{{ url_for('signup') }}" class="btn btn-primary">
+                <i class="fas fa-rocket"></i> Get Started
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </a>
+        </div>
+
+        <p class="trust-text">
+            <strong>✓ Secure & Private</strong> • Your data is encrypted and protected
+        </p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

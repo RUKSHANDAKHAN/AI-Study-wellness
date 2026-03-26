@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mood Check</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 30px;
+    min-height: 100vh;
+    margin: 0;
+}
+.container {
+    background: white;
+    padding: 60px 55px;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.15);
+    text-align: center;
+    max-width: 750px;
+    width: 100%;
+}
+h2 {
+    margin-bottom: 25px;
+    color: #333;
+}
+/* Dynamic face */
+#dynamicFace {
+    font-size: 80px;
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+}
+#dynamicMoodText {
+    font-size: 22px;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* Mood options wrapper */
+.mood-options-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+.mood-option {
+    display: inline-block;
+    width: 120px;
+    margin: 10px;
+    padding: 18px 0;
+    border-radius: 14px;
+    background-color: #e3f2fd;
+    cursor: pointer;
+    font-size: 20px;
+    transition: 0.3s;
+    user-select: none;
+}
+.mood-option:hover {
+    transform: scale(1.1);
+}
+input[type="radio"] {
+    display: none;
+}
+input[type="radio"]:checked + .mood-option {
+    background-color: #4caf50;
+    color: white;
+    font-weight: bold;
+}
+
+/* Submit button */
+button {
+    display: block;
+    margin: 0 auto 30px auto;
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: #4caf50;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    background-color: #45a049;
+}
+
+/* User list */
+.user-list {
+    text-align: left;
+    margin-top: 30px;
+    background: #f1f8e9;
+    padding: 15px;
+    border-radius: 12px;
+}
+.user-list h4 {
+    margin-top: 0;
+}
+.user-list ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+a {
+    display: block;
+    margin-top: 25px;
+    color: #555;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>How are you feeling today, {{ username }}?</h2>
+
+    <!-- Dynamic face -->
+    <div id="dynamicFace">😊</div>
+    <div id="dynamicMoodText">Happy</div>
+
+    <form method="POST">
+        <div class="mood-options-wrapper">
+            <label>
+                <input type="radio" name="mood" value="Happy" required>
+                <div class="mood-option">😊 Happy</div>
+            </label>
+            <label>
+                <input type="radio" name="mood" value="Normal">
+                <div class="mood-option">😐 Normal</div>
+            </label>
+            <label>
+                <input type="radio" name="mood" value="Stressed">
+                <div class="mood-option">😟 Stressed</div>
+            </label>
+            <label>
+                <input type="radio" name="mood" value="Sad">
+                <div class="mood-option">😞 Sad</div>
+            </label>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- User list -->
+    {% if users_today %}
+    <div class="user-list">
+        <h4>Other users who checked in today:</h4>
+        <ul>
+            {% for user in users_today %}
+            <li>{{ user }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a>
+</div>
+
+<script>
+const dynamicFace = document.getElementById("dynamicFace");
+const dynamicMoodText = document.getElementById("dynamicMoodText");
+const moodOptions = document.querySelectorAll('input[name="mood"]');
+
+const moodMap = {
+    "Happy": "😊",
+    "Normal": "😐",
+    "Stressed": "😟",
+    "Sad": "😞"
+};
+
+moodOptions.forEach(option => {
+    option.addEventListener('change', () => {
+        const mood = option.value;
+        dynamicFace.innerText = moodMap[mood];
+        dynamicMoodText.innerText = mood;
+        dynamicFace.style.transform = "scale(1.2)";
+        setTimeout(() => dynamicFace.style.transform = "scale(1)", 300);
+    });
+});
+</script>
+
+</body>
+</html>

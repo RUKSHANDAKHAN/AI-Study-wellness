@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Study Session</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 60px;
+            border-radius: 14px;
+            box-shadow: 0 0 18px rgba(0,0,0,0.18);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #4CAF50;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .actions {
+         margin-top: 20px;
+         text-align: center;
+        }
+
+        .btn {
+         display: inline-block;
+        margin: 8px;
+        padding: 10px 16px;
+        background-color: #4CAF50;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 15px;
+        }
+
+        .btn:hover {
+        background-color: #45a049;
+        }
+        .notes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.note-card {
+    background: #ffeaa7;
+    padding: 15px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #2d3436;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.note-card.text-note {
+    background: linear-gradient(135deg, #ede7f6, #e1bee7);
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    background: #fab1a0;
+}
+.assessment-card {
+    background: #e8f5e9; /* light green background */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    margin-top: 30px;
+    text-align: center;
+}
+
+.assessment-card h3 {
+    margin-bottom: 10px;
+    color: #2e7d32;
+}
+
+.assessment-card p {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.assessment-card .btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.assessment-card .btn:hover {
+    background-color: #45a049;
+}
+
+.assessment-card .extra-links {
+    margin-top: 10px;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Study Session</h1>
+
+        <p>Hello {{ username }}!</p>
+
+        {% if last_mood %}
+            <p>Based on your last mood ({{ last_mood }}, {{ last_time }}), we suggest:</p>
+            <p>{{ advice }}</p>
+        {% else %}
+            <p>{{ advice }}</p>
+        {% endif %}
+    </div>
+<hr>
+
+<h3>Your Uploaded Notes</h3>
+
+{% if files %}
+    <div class="notes-grid">
+    {% for file in files %}
+
+        {% if file.endswith('.txt') %}
+            <a href="{{ url_for('view_text_note', filename=file) }}" class="note-card  text-note">
+                📝 {{ file }}
+            </a>
+        {% else %}
+            <a href="{{ url_for('uploaded_file', filename=file) }}" target="_blank" class="note-card">
+                📄 {{ file }}
+            </a>
+        {% endif %}
+
+    {% endfor %}
+    </div>
+{% else %}
+    <p>No notes uploaded yet.</p>
+{% endif %}
+<hr>
+
+<hr>
+
+<div class="assessment-card">
+    <h3>📊 Assessment Session</h3>
+    <p>Test your understanding based on your uploaded notes.</p>
+    <a href="{{ url_for('quiz') }}" class="btn">📝 Start Quiz</a>
+    <div class="extra-links">
+        <a href="{{ url_for('upload_notes') }}">Upload New Notes</a> |
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

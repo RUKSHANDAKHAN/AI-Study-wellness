@@ -1,0 +1,36 @@
+[
+  {
+    "type": "module",
+    "name": "Module 1: Mathematics",
+    "chapters": [
+      {
+        "chapter": "1. Algebra",
+        "estimated_time": "1h",
+        "completed": false
+      },
+      {
+        "chapter": "2. Geometry",
+        "estimated_time": "1h",
+        "completed": false
+      }
+    ],
+    "total_days": 1
+  },
+  {
+    "type": "module",
+    "name": "Module 2: Physics",
+    "chapters": [
+      {
+        "chapter": "1. Mechanics",
+        "estimated_time": "1h",
+        "completed": false
+      },
+      {
+        "chapter": "2. Thermodynamics",
+        "estimated_time": "1h",
+        "completed": false
+      }
+    ],
+    "total_days": 1
+  }
+]
